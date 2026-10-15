@@ -5,7 +5,7 @@ import { mkdirSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { type Page, expect, test } from "@playwright/test";
 
-const BASE = "/gimphoto-site";
+const BASE = "";
 const SHOTS = "test-results/screenshots";
 
 const GITHUB: Record<string, unknown> = {
@@ -87,8 +87,8 @@ test("search engines and link previews get what they need", async ({ page }) => 
   await page.goto(`${BASE}/`);
   await expect(page).toHaveTitle(/GIMPhoto/);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /GIMP/);
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://diegochagas.github.io/gimphoto-site/");
-  await expect(page.locator('link[rel="alternate"][hreflang="pt-BR"]')).toHaveAttribute("href", "https://diegochagas.github.io/gimphoto-site/pt/");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://gimphoto.diegochagas.com/");
+  await expect(page.locator('link[rel="alternate"][hreflang="pt-BR"]')).toHaveAttribute("href", "https://gimphoto.diegochagas.com/pt/");
   for (const property of ["og:title", "og:description", "og:image", "og:url"]) {
     await expect(page.locator(`meta[property="${property}"]`)).toHaveAttribute("content", /.+/);
   }
@@ -216,13 +216,13 @@ test("a catalogue card opens its feature: before and after, tests, more screensh
 test("every feature page in the sitemap is there, with its screenshots", async ({ page }) => {
   await offline(page);
   const sitemap = await (await page.request.get(`${BASE}/sitemap.xml`)).text();
-  const urls = [...sitemap.matchAll(/<loc>https:\/\/diegochagas\.github\.io(\/gimphoto-site\/[^<]*)<\/loc>/g)].map((m) => m[1]);
+  const urls = [...sitemap.matchAll(/<loc>https:\/\/gimphoto\.diegochagas\.com(\/[^<]*)<\/loc>/g)].map((m) => m[1]);
   expect(urls.length).toBeGreaterThanOrEqual(42);
   for (const url of urls) {
     const response = await page.request.get(url);
     expect(response.status(), url).toBe(200);
     const html = await response.text();
-    for (const src of [...html.matchAll(/src="(\/gimphoto-site\/images\/[^"]+)"/g)].map((m) => m[1])) {
+    for (const src of [...html.matchAll(/src="(\/images\/[^"]+)"/g)].map((m) => m[1])) {
       expect((await page.request.get(src)).status(), `${url}: ${src}`).toBe(200);
     }
   }

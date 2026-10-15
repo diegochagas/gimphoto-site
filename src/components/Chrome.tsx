@@ -1,6 +1,6 @@
 // The navigation bar and the footer, on every page.
 import { type Lang, localePath, t } from "@/lib/i18n";
-import { AUTHOR, BOARD_URL, REPO_URL, SITE_REPO_URL, asset } from "@/lib/site";
+import { AUTHOR, BOARD_URL, REPO_URL, asset } from "@/lib/site";
 import { Stars } from "./GitHub";
 import { LangSwitch } from "./LangSwitch";
 
@@ -45,7 +45,6 @@ export function Footer({ lang }: { lang: Lang }) {
           <a href={`${REPO_URL}/issues`}>{t(lang, "footer.issues")}</a>
           <a href={BOARD_URL}>{t(lang, "footer.board")}</a>
           <a href={REPO_URL}>GitHub</a>
-          <a href={SITE_REPO_URL}>{t(lang, "footer.site")}</a>
         </nav>
         <p className="fine">
           {t(lang, "footer.made")} <a href={AUTHOR.url}>{AUTHOR.name}</a>. {t(lang, "footer.license")}

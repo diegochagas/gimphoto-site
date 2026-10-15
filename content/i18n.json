@@ -128,8 +128,7 @@
     "feature.english": "",
     "feature.prev": "Previous",
     "feature.next": "Next",
-    "feature.suffix": "a GIMPhoto feature",
-    "footer.site": "Website source"
+    "feature.suffix": "a GIMPhoto feature"
   },
   "pt": {
     "meta.title": "GIMPhoto: as ferramentas do Photoshop, sobre o GIMP",
@@ -260,7 +259,6 @@
     "feature.english": "Os textos e testes de cada recurso vêm da documentação, que está em inglês.",
     "feature.prev": "Anterior",
     "feature.next": "Próximo",
-    "feature.suffix": "um recurso do GIMPhoto",
-    "footer.site": "Código do site"
+    "feature.suffix": "um recurso do GIMPhoto"
   }
 }

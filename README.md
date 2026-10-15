@@ -1,7 +1,7 @@
 # GIMPhoto's website
 
 The website of [GIMPhoto](https://github.com/diegochagas/gimphoto), GIMP
-with Photoshop's tools: <https://diegochagas.github.io/gimphoto-site/>, in
+with Photoshop's tools: <https://gimphoto.diegochagas.com/>, in
 English (`/`) and Portuguese (`/pt/`), with a section asking for donations
 to keep GIMPhoto's development going.
 
@@ -44,7 +44,7 @@ npm ci
 git config core.hooksPath .githooks   # scripts/check before every push
 npm run dev        # http://localhost:4310 (fetches GIMPhoto's docs, makes public/)
 scripts/check      # types, unit tests, static build
-npm run e2e        # builds with /gimphoto-site, Playwright at 1280 and 375 px,
+npm run e2e        # builds the static export, Playwright at 1280 and 375 px,
                    # screenshots in test-results/screenshots/
 GIMPHOTO_DIR=../gimphoto npm run dev   # from a local GIMPhoto checkout instead
 ```
@@ -54,10 +54,11 @@ outside service.
 
 ## Publish
 
-`.github/workflows/site.yml` checks every pull request and push, and on
-`main` (each push, once a day, or *Run workflow*) builds with
-`SITE_BASE_PATH=/gimphoto-site` and deploys to GitHub Pages. The
-repository's Pages source must be "GitHub Actions" (Settings › Pages).
+The site is hosted on Vercel (project `gimphoto-site`, domain
+`gimphoto.diegochagas.com`) as a Next.js static export served from the root.
+Deploy from a checkout with the Vercel CLI: `vercel --prod`. Run
+`scripts/check` first. To pick up new GIMPhoto features, redeploy: the build
+fetches GIMPhoto's latest README and docs.
 
 ## License
 
