@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
-// Static files for GitHub Pages: the site lives under /gimphoto-site there
-// (SITE_BASE_PATH=/gimphoto-site in the workflow), at / locally.
+// Static files, served from the root of gimphoto.diegochagas.com (Vercel).
+// SITE_BASE_PATH is still honoured for hosting under a sub-path.
 const basePath = process.env.SITE_BASE_PATH ?? "";
 
 const nextConfig: NextConfig = {

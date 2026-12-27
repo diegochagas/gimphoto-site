@@ -1,8 +1,7 @@
-// Where GIMPhoto lives, and paths that work under GitHub Pages' /gimphoto-site.
+// Where GIMPhoto lives, and where this site is published (Vercel).
 export const REPO = "diegochagas/gimphoto";
 export const REPO_URL = `https://github.com/${REPO}`;
-export const SITE_URL = "https://diegochagas.github.io/gimphoto-site";
-export const SITE_REPO_URL = "https://github.com/diegochagas/gimphoto-site";
+export const SITE_URL = "https://gimphoto.diegochagas.com";
 export const BOARD_URL = "https://github.com/users/diegochagas/projects/1";
 export const AUTHOR = { name: "Diego Chagas", url: "https://diegochagas.com/" };
 export const LOCAL_AI_URL = "https://github.com/diegochagas/local-ai-setup";
