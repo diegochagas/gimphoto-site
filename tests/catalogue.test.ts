@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { IMAGES, catalogue, cover, pngSize, readmeRows, testsOf } from "@/lib/catalogue";
+import { type Feature, IMAGES, catalogue, cover, pngSize, readmeRows, testsOf } from "@/lib/catalogue";
 
 const features = catalogue();
 
@@ -64,6 +64,11 @@ describe("the feature catalogue (README + docs/features)", () => {
     expect(cover(features.find((f) => f.slug === "clipping-masks")!)?.file).toBe("clipping-masks.png");
     const fx = cover(features.find((f) => f.slug === "layer-style-fx-button")!);
     expect(fx && pngSize(fx.file).width).toBeGreaterThanOrEqual(900);
-    expect(cover(features.find((f) => f.slug === "comfyui-with-gimphoto")!)).toBeNull();
+  });
+
+  it("gives no cover to a feature without screenshots", () => {
+    // a made-up feature: any real page may get its first screenshot later
+    const bare: Feature = { ...features[0], before: null, after: null, gallery: [] };
+    expect(cover(bare)).toBeNull();
   });
 });
